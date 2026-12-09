@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MySQL Learning - website pembelajaran database dan SQL untuk siswa.">
+  <title>MySQL Learning | Belajar Database</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#beranda" aria-label="MySQL Learning beranda">
+        <span class="brand-mark">DB</span>
+        <span><strong>MySQL</strong><small>LEARNING</small></span>
+      </a>
+      <div class="side-label">MENU UTAMA</div>
+      <nav class="nav-list" aria-label="Navigasi utama">
+        <button class="nav-link active" data-page="beranda"><span class="nav-icon">⌂</span> Beranda</button>
+        <button class="nav-link" data-page="materi"><span class="nav-icon">▤</span> Semua Materi</button>
+        <button class="nav-link" data-page="playground"><span class="nav-icon">⌘</span> SQL Playground</button>
+        <button class="nav-link" data-page="kuis"><span class="nav-icon">✎</span> Kuis</button>
+      </nav>
+      <div class="side-label learning-label">PEMBELAJARAN</div>
+      <div class="topic-nav" id="topicNav"></div>
+      <div class="sidebar-bottom">
+        <div class="mini-progress">
+          <div class="progress-top"><span>Progres belajar</span><b id="sideProgress">0%</b></div>
+          <div class="progress-track"><span id="sideProgressBar"></span></div>
+          <small id="sideProgressText">0 dari 10 materi selesai</small>
+        </div>
+        <div class="profile-mini"><div class="avatar">S</div><div><b>Pelajar RPL</b><small>MySQL Beginner</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+        <div class="breadcrumb">Pembelajaran <span>/</span> <b id="crumb">Beranda</b></div>
+        <div class="top-actions">
+          <label class="search-box"><span>⌕</span><input id="globalSearch" type="search" placeholder="Cari materi..." autocomplete="off"><kbd> / </kbd></label>
+          <button class="icon-button" id="themeToggle" title="Ganti tema" aria-label="Ganti tema">☼</button>
+        </div>
+      </header>
+
+      <section class="page active" id="page-beranda">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> DATABASE FUNDAMENTALS</div>
+            <h1>Bangun dasar database,<br><em>kuasai MySQL.</em></h1>
+            <p>Pelajari cara menyimpan, mengelola, dan mengambil data menggunakan MySQL melalui materi ringkas dan contoh SQL.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="startLearning">Mulai belajar <span>→</span></button>
+              <button class="btn btn-quiet" data-goto="playground">Coba SQL <span>↗</span></button>
+            </div>
+            <div class="hero-note"><span class="online-dot"></span> 10 materi pembelajaran tersedia</div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="database-visual"><div class="db-top"></div><div class="db-line"></div><div class="db-line short"></div><div class="db-bottom"></div></div>
+            <div class="float-chip chip-sql">SQL <b>01</b></div><div class="float-chip chip-db">DATABASE <b>✓</b></div>
+            <div class="art-caption">DATA <span>•</span> QUERY <span>•</span> RESULT</div>
+          </div>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">LEARNING PATH</span><h2>Mulai dari dasar</h2><p>Ikuti materi secara berurutan untuk memahami konsep MySQL.</p></div><button class="text-button" data-goto="materi">Lihat semua materi →</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon purple">▤</div><div><small>Total materi</small><strong>10 <span>topik</span></strong></div></article>
+          <article class="stat-card"><div class="stat-icon green">✓</div><div><small>Materi selesai</small><strong id="homeDone">0 <span>topik</span></strong></div></article>
+          <article class="stat-card"><div class="stat-icon blue">⌘</div><div><small>Contoh SQL</small><strong>20+ <span>query</span></strong></div></article>
+        </div>
+        <div class="section-heading compact"><div><h2>Materi pilihan</h2><p>Topik penting yang perlu kamu pahami.</p></div></div>
+        <div class="course-grid" id="featuredGrid"></div>
+        <div class="bottom-banner"><div><span class="eyebrow">PRAKTIK LANGSUNG</span><h3>Sudah siap mencoba query SQL?</h3><p>Kenali bentuk perintah SQL melalui playground interaktif.</p></div><button class="btn btn-primary" data-goto="playground">Buka Playground →</button></div>
+      </section>
+
+      <section class="page" id="page-materi">
+        <div class="page-intro"><span class="eyebrow">LEARNING LIBRARY</span><h1>Semua Materi</h1><p>Sepuluh topik dasar untuk mengenal database dan perintah MySQL.</p></div>
+        <div class="filter-row"><div class="search-box wide"><span>⌕</span><input id="materialSearch" type="search" placeholder="Cari judul atau isi materi..."></div><span class="result-count" id="resultCount">10 materi</span></div>
+        <div class="course-grid all-courses" id="allMaterials"></div>
+      </section>
+
+      <section class="page" id="page-detail">
+        <button class="back-link" id="backToMaterials">← Kembali ke materi</button>
+        <div id="detailContent"></div>
+      </section>
+
+      <section class="page" id="page-playground">
+        <div class="page-intro"><span class="eyebrow">PRACTICE LAB</span><h1>SQL Playground</h1><p>Pelajari struktur query SQL dan lihat contoh hasilnya. Eksekusi di sini bersifat simulasi, bukan koneksi ke server MySQL.</p></div>
+        <div class="playground-layout">
+          <div class="editor-card">
+            <div class="editor-head"><div><span class="window-dot red"></span><span class="window-dot yellow"></span><span class="window-dot green"></span><b>query.sql</b></div><button class="copy-small" id="copyQuery">Salin kode</button></div>
+            <div class="editor-body"><div class="line-numbers">1<br>2<br>3</div><textarea id="sqlInput" spellcheck="false" aria-label="Editor SQL">SELECT nama, kelas
+FROM siswa
+ORDER BY nama;</textarea></div>
+            <div class="editor-foot"><span><i></i> SQL • Contoh query</span><button class="btn btn-primary run-btn" id="runQuery">▶ Jalankan simulasi</button></div>
+          </div>
+          <div class="result-card"><div class="result-head"><b>Hasil simulasi</b><span class="result-status" id="queryStatus">READY</span></div><div id="queryResult" class="query-result"><div class="empty-result"><span>⌘</span><b>Belum ada hasil</b><small>Tekan tombol jalankan untuk melihat contoh output.</small></div></div></div>
+        </div>
+        <div class="example-panel"><h3>Contoh query cepat</h3><div class="snippet-list">
+          <button class="snippet" data-query="SELECT * FROM siswa;"><code>SELECT * FROM siswa;</code><span>Ambil semua data</span></button>
+          <button class="snippet" data-query="INSERT INTO siswa (nama, kelas) VALUES ('Andi', 'XI RPL');"><code>INSERT INTO siswa ...</code><span>Tambah data</span></button>
+          <button class="snippet" data-query="UPDATE siswa SET kelas = 'XII RPL' WHERE id = 1;"><code>UPDATE siswa ...</code><span>Ubah data</span></button>
+          <button class="snippet" data-query="DELETE FROM siswa WHERE id = 1;"><code>DELETE FROM siswa ...</code><span>Hapus data</span></button>
+        </div></div>
+      </section>
+
+      <section class="page" id="page-kuis">
+        <div class="page-intro"><span class="eyebrow">CHECK YOUR KNOWLEDGE</span><h1>Kuis MySQL</h1><p>Uji pemahamanmu dari materi yang sudah dipelajari.</p></div>
+        <div class="quiz-card" id="quizCard">
+          <div class="quiz-top"><span class="quiz-tag">LATIHAN DASAR</span><span id="quizCount">PERTANYAAN 1 / 5</span></div>
+          <div class="quiz-progress"><span id="quizProgress"></span></div>
+          <div id="quizBody"></div>
+        </div>
+      </section>
+
+      <footer class="footer"><span>© 2026 <b>MySQL Learning</b></span><span>Belajar • Praktik • Berkembang</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
